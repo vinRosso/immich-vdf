@@ -7,8 +7,8 @@ FROM debian:bookworm-slim AS ffmpeg-libs
 # A dated release keeps one checksum, but BtbN deletes dated releases after about a month ("latest" changes daily).
 # Before a release, take a newer autobuild tag and its checksum from https://github.com/BtbN/FFmpeg-Builds/releases
 # (an 8.1 "linux64-gpl-shared" file; GitHub shows each file's SHA-256).
-ARG FFMPEG_LIBS_URL=https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-11-18-12-39/ffmpeg-n8.1.3-36-ge22a4510c9-linux64-gpl-shared-8.1.tar.xz
-ARG FFMPEG_LIBS_SHA256=700803775cd1b6ba1cad0c91d5ec4ac6897814b34d9d7d69186d95844a62cba4
+ARG FFMPEG_LIBS_URL=https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-12-28-13-27/ffmpeg-n8.1.4-54-gc9f829d653-linux64-gpl-shared-8.1.tar.xz
+ARG FFMPEG_LIBS_SHA256=c17e7715ac8a67741e3111ceadbf62ddc828a55932a8e3095c9fe4aa5309b40f
 # A link that no longer downloads leaves the image without the libraries (scans use the ffmpeg program). A download that
 # does not match the checksum stops the build: that is a changed or damaged file, not a missing one.
 RUN set -eu; \
