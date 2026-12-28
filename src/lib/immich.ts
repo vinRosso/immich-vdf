@@ -640,12 +640,16 @@ export async function updateStackPrimary(
 ): Promise<ImmichStack | null> {
   assertImmichId(stackId, "stack");
   assertImmichId(primaryAssetId, "asset");
-  const response = await immichFetch(`${immichRoot(baseUrl)}/api/stacks/${stackId}`, {
-    method: "PUT",
-    headers: headers(apiKey, true),
-    body: JSON.stringify({ primaryAssetId }),
-    signal: AbortSignal.timeout(20_000),
-  });
+  const send = (method: "PATCH" | "PUT") =>
+    immichFetch(`${immichRoot(baseUrl)}/api/stacks/${stackId}`, {
+      method,
+      headers: headers(apiKey, true),
+      body: JSON.stringify({ primaryAssetId }),
+      signal: AbortSignal.timeout(20_000),
+    });
+  let response = await send("PATCH");
+  // Immich v2 only has PUT and answers 404 to PATCH; Immich plans to remove PUT in v5.
+  if (response.status === 404) response = await send("PUT");
   if (!response.ok) throw new Error(`Immich stack primary failed (${response.status})`);
   const text = await response.text();
   if (!text) return null;
